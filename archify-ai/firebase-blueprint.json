@@ -1,0 +1,33 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Architectural Project",
+      "description": "Represents a single architectural design project including its dimensions, variations, and cost estimation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who owns this project." },
+        "name": { "type": "string", "description": "The name of the project." },
+        "buildingType": { "type": "string", "enum": ["Home", "Factory", "Hospital", "Gym", "Grocery Shop", "Apartment"], "description": "The type of building." },
+        "subType": { "type": "string", "description": "More specific type, e.g., 1BHK, 2BHK for homes." },
+        "length": { "type": "number", "description": "Length of the plot in meters." },
+        "width": { "type": "number", "description": "Width of the plot in meters." },
+        "interiorStyle": { "type": "string", "enum": ["Premium", "Aesthetic", "Normal", "Vintage"], "description": "Preferred interior design style." },
+        "variationCount": { "type": "number", "description": "Number of variations requested." },
+        "variations": { 
+          "type": "array", 
+          "description": "The generated layout variations containing rooms, furniture, and materials.",
+          "items": { "type": "object" }
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp of last update." }
+      },
+      "required": ["userId", "name", "buildingType", "length", "width", "createdAt"]
+    }
+  },
+  "firestore": {
+    "projects": {
+      "schema": "Project",
+      "description": "Collection containing all architectural projects."
+    }
+  }
+}

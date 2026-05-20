@@ -1,0 +1,61 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Phase 3: Primitive Definition
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Pillar 2: Validation Blueprints
+    function isValidProject(data) {
+      return data.userId == 'guest-user' &&
+             data.name is string && data.name.size() <= 100 &&
+             data.buildingType is string &&
+             data.length is number && data.length > 0 &&
+             data.width is number && data.width > 0 &&
+             data.createdAt == request.time;
+    }
+
+    // Projects collection
+    match /projects/{projectId} {
+      // Pillar 3: Path Variable Hardening
+      // (isValidId(projectId) is good for single doc ops)
+      
+      // Pillar 8: Secure List Queries
+      allow list: if resource.data.userId == 'guest-user';
+      
+      allow get: if resource.data.userId == 'guest-user';
+      
+      allow create: if isValidProject(incoming());
+      
+      allow update: if existing().userId == 'guest-user' &&
+                    incoming().userId == 'guest-user' &&
+                    incoming().createdAt == existing().createdAt &&
+                    (
+                      // Action: Standard Update
+                      incoming().diff(existing()).affectedKeys().hasOnly(['name', 'variations', 'buildingType', 'subType', 'length', 'width', 'interiorStyle', 'variationCount', 'updatedAt'])
+                    ) &&
+                    (incoming().updatedAt == request.time || !incoming().keys().contains('updatedAt'));
+
+      allow delete: if existing().userId == 'guest-user';
+    }
+  }
+}

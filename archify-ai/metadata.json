@@ -1,0 +1,6 @@
+{
+  "name": "Archify AI",
+  "description": "AI-powered architectural design platform for generating 2D floor plans, 3D visualizations, and cost estimations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["AI Layout Generation", "3D Visualization", "Cost Estimation"]
+}
