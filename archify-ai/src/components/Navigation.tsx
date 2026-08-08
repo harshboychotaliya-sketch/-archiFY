@@ -14,7 +14,7 @@ export default function Navigation({ currentView, onViewChange }: NavigationProp
           <div className="p-2 bg-black rounded-lg">
             <Layout className="text-white w-5 h-5" />
           </div>
-          <span className="font-bold tracking-tight text-xl">Archify AI</span>
+          <span className="font-bold tracking-tight text-xl">Arc Ai</span>
         </div>
 
         <div className="hidden md:flex items-center gap-1 bg-gray-100 p-1 rounded-xl">

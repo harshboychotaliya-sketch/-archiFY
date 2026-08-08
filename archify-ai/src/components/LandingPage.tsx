@@ -37,7 +37,7 @@ export default function LandingPage({ onGetStarted, onViewGallery }: LandingPage
           <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
             <Layout className="w-5 h-5 text-white" />
           </div>
-          <span className="font-black uppercase tracking-tighter text-xl text-black">Archify AI</span>
+          <span className="font-black uppercase tracking-tighter text-xl text-black">Arc Ai</span>
         </div>
         <div className="flex items-center gap-4">
           <button 
@@ -232,7 +232,7 @@ export default function LandingPage({ onGetStarted, onViewGallery }: LandingPage
             <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
               <Layout className="w-5 h-5 text-white" />
             </div>
-            <span className="font-black uppercase tracking-tighter text-xl">Archify AI</span>
+            <span className="font-black uppercase tracking-tighter text-xl">Arc Ai</span>
             <span className="text-[10px] bg-black text-white px-2 py-0.5 rounded font-bold">2.0</span>
           </div>
           <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">© 2026 Architectural Intelligence Engine</p>
